@@ -1,32 +1,48 @@
-# Rubio Survivor
+# 🎮 Rubio Survivor
 
-A 2D survival game developed with Python and Pygame.
+A 2D survival game developed in Python using Pygame.
 
-## Current Features
+Control your character, avoid enemy attacks and survive as long as possible while new features are added throughout development.
 
-- WASD player movement
-- Enemy pursuit AI
-- 60 FPS game loop
-- Collision-ready architecture
+---
 
-## Technologies
+## 📸 Current Gameplay
+
+Current version includes:
+
+- ✅ WASD movement
+- ✅ Enemy pursuit AI
+- ✅ Collision detection
+- ✅ Health system
+- ✅ Game Over screen
+- ✅ 60 FPS game loop
+
+---
+
+## 🛠 Technologies
 
 - Python 3.13
 - Pygame 2.6.1
+- Git
+- GitHub
 
-## Roadmap
+---
 
-- [x] Player movement
-- [x] Enemy pursuit AI
-- [ ] Health system
-- [ ] Multiple enemies
-- [ ] Combat system
-- [ ] Experience points
-- [ ] Level system
-- [ ] Save records
-- [ ] Executable release
+## 🎯 Controls
 
-## Run
+| Key | Action |
+|------|----------|
+| W | Move Up |
+| A | Move Left |
+| S | Move Down |
+| D | Move Right |
+| ESC | Close the game |
+
+---
+
+## 🚀 Installation
+
+Clone the repository:
 
 ```bash
-python main.py
+git clone
