@@ -1,51 +1,103 @@
 import pygame
 import math
+import random
 
 pygame.init()
 
-# Ventana
+# ==========================
+# CONFIGURACIÓN
+# ==========================
+
 ANCHO = 1000
 ALTO = 600
 
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("Rubio Survivor")
 
-# Colores
+clock = pygame.time.Clock()
+
+# ==========================
+# COLORES
+# ==========================
+
 NEGRO = (20, 20, 20)
 AZUL = (0, 120, 255)
 ROJO = (255, 50, 50)
+BLANCO = (255, 255, 255)
+AMARILLO = (255, 255, 0)
+VERDE = (0, 255, 0)
 
-# Jugador
+# ==========================
+# JUGADOR
+# ==========================
+
 jugador_x = 500
 jugador_y = 300
 velocidad_jugador = 5
 
-# Enemigo
-enemigo_x = 100
-enemigo_y = 100
-velocidad_enemigo = 2
-
-# Vida
 vida = 100
 
-# Fuente
+# ==========================
+# ESTADÍSTICAS
+# ==========================
+
+kills = 0
+
+# ==========================
+# ENEMIGOS
+# ==========================
+
+enemigos = [
+    {
+        "x": 100,
+        "y": 100
+    }
+]
+
+velocidad_enemigo = 2
+
+# ==========================
+# BALAS
+# ==========================
+
+balas = []
+
+# ==========================
+# TEMPORIZADORES
+# ==========================
+
+tiempo_spawn = 0
+tiempo_disparo = 0
+
+# ==========================
+# SISTEMA
+# ==========================
+
 fuente = pygame.font.SysFont(None, 40)
 
-# Estado juego
 game_over = False
-
-clock = pygame.time.Clock()
 
 ejecutando = True
 
+# ==========================
+# BUCLE PRINCIPAL
+# ==========================
+
 while ejecutando:
 
-    # Eventos
+    # ----------------------
+    # EVENTOS
+    # ----------------------
+
     for evento in pygame.event.get():
+
         if evento.type == pygame.QUIT:
             ejecutando = False
 
-    # Movimiento jugador
+    # ----------------------
+    # MOVIMIENTO JUGADOR
+    # ----------------------
+
     teclas = pygame.key.get_pressed()
 
     if not game_over:
@@ -62,60 +114,238 @@ while ejecutando:
         if teclas[pygame.K_d]:
             jugador_x += velocidad_jugador
 
-    # Limitar jugador a la pantalla
     jugador_x = max(0, min(jugador_x, ANCHO - 50))
     jugador_y = max(0, min(jugador_y, ALTO - 50))
 
-    # IA enemigo
-    dx = jugador_x - enemigo_x
-    dy = jugador_y - enemigo_y
+    # ----------------------
+    # SPAWN ENEMIGOS
+    # ----------------------
 
-    distancia = math.sqrt(dx**2 + dy**2)
+    if not game_over:
 
-    if distancia > 0 and not game_over:
-        enemigo_x += (dx / distancia) * velocidad_enemigo
-        enemigo_y += (dy / distancia) * velocidad_enemigo
+        tiempo_spawn += 1
 
-    # Colisión
-    jugador_rect = pygame.Rect(jugador_x, jugador_y, 50, 50)
-    enemigo_rect = pygame.Rect(enemigo_x, enemigo_y, 50, 50)
+        if tiempo_spawn >=60:
 
-    if jugador_rect.colliderect(enemigo_rect):
-        vida -= 0.2
+            tiempo_spawn = 0
 
-        if vida <= 0:
-            vida = 0
-            game_over = True
+            enemigos.append(
+                {
+                    "x": random.randint(0, ANCHO - 50),
+                    "y": random.randint(0, ALTO - 50)
+                }
+            )
 
-    # Dibujar
+    # ----------------------
+    # DISPARO AUTOMÁTICO
+    # ----------------------
+
+    if not game_over:
+
+        tiempo_disparo += 1
+
+        if tiempo_disparo >= 60 and len(enemigos) > 0:
+
+            tiempo_disparo = 0
+
+            enemigo_cercano = min(
+                enemigos,
+                key=lambda e:
+                (e["x"] - jugador_x) ** 2 +
+                (e["y"] - jugador_y) ** 2
+            )
+
+            dx = enemigo_cercano["x"] - jugador_x
+            dy = enemigo_cercano["y"] - jugador_y
+
+            distancia = math.sqrt(dx**2 + dy**2)
+
+            if distancia > 0:
+
+                velocidad_bala = 8
+
+                balas.append({
+                    "x": jugador_x + 25,
+                    "y": jugador_y + 25,
+                    "vx": (dx / distancia) * velocidad_bala,
+                    "vy": (dy / distancia) * velocidad_bala
+                })
+
+    # ----------------------
+    # IA ENEMIGOS
+    # ----------------------
+
+    for enemigo in enemigos:
+
+        dx = jugador_x - enemigo["x"]
+        dy = jugador_y - enemigo["y"]
+
+        distancia = math.sqrt(dx**2 + dy**2)
+
+        if distancia > 0 and not game_over:
+
+            enemigo["x"] += (
+                dx / distancia
+            ) * velocidad_enemigo
+
+            enemigo["y"] += (
+                dy / distancia
+            ) * velocidad_enemigo
+
+    # ----------------------
+    # MOVIMIENTO BALAS
+    # ----------------------
+
+    for bala in balas:
+
+        bala["x"] += bala["vx"]
+        bala["y"] += bala["vy"]
+
+    # ----------------------
+    # COLISIÓN JUGADOR
+    # ----------------------
+
+    jugador_rect = pygame.Rect(
+        jugador_x,
+        jugador_y,
+        50,
+        50
+    )
+
+    for enemigo in enemigos:
+
+        enemigo_rect = pygame.Rect(
+            enemigo["x"],
+            enemigo["y"],
+            50,
+            50
+        )
+
+        if jugador_rect.colliderect(enemigo_rect):
+
+            vida -= 0.2
+
+            if vida <= 0:
+
+                vida = 0
+                game_over = True
+
+    # ----------------------
+    # COLISIÓN BALAS
+    # ----------------------
+
+    balas_a_borrar = []
+    enemigos_a_borrar = []
+
+    for bala in balas:
+
+        bala_rect = pygame.Rect(
+            bala["x"],
+            bala["y"],
+            10,
+            10
+        )
+
+        for enemigo in enemigos:
+
+            enemigo_rect = pygame.Rect(
+                enemigo["x"],
+                enemigo["y"],
+                50,
+                50
+            )
+
+            if bala_rect.colliderect(enemigo_rect):
+
+                balas_a_borrar.append(bala)
+
+                if enemigo not in enemigos_a_borrar:
+                    enemigos_a_borrar.append(enemigo)
+
+    for bala in balas_a_borrar:
+
+        if bala in balas:
+            balas.remove(bala)
+
+    for enemigo in enemigos_a_borrar:
+
+        if enemigo in enemigos:
+
+            enemigos.remove(enemigo)
+            kills += 1
+
+    # ----------------------
+    # DIBUJADO
+    # ----------------------
+
     pantalla.fill(NEGRO)
 
+    # Jugador
     pygame.draw.rect(
         pantalla,
         AZUL,
         (jugador_x, jugador_y, 50, 50)
     )
 
-    pygame.draw.rect(
-        pantalla,
-        ROJO,
-        (enemigo_x, enemigo_y, 50, 50)
-    )
+    # Enemigos
+    for enemigo in enemigos:
 
+        pygame.draw.rect(
+            pantalla,
+            ROJO,
+            (
+                enemigo["x"],
+                enemigo["y"],
+                50,
+                50
+            )
+        )
+
+    # Balas
+    for bala in balas:
+
+        pygame.draw.circle(
+            pantalla,
+            BLANCO,
+            (
+                int(bala["x"]),
+                int(bala["y"])
+            ),
+            5
+        )
+
+    # HUD
     texto_vida = fuente.render(
         f"VIDA: {int(vida)}",
         True,
-        (255, 255, 255)
+        BLANCO
     )
 
     pantalla.blit(texto_vida, (20, 20))
 
+    texto_enemigos = fuente.render(
+        f"ENEMIGOS: {len(enemigos)}",
+        True,
+        AMARILLO
+    )
+
+    pantalla.blit(texto_enemigos, (20, 60))
+
+    texto_kills = fuente.render(
+        f"KILLS: {kills}",
+        True,
+        VERDE
+    )
+
+    pantalla.blit(texto_kills, (20, 100))
+
+    # Game Over
     if game_over:
 
         texto_go = fuente.render(
             "GAME OVER",
             True,
-            (255, 0, 0)
+            ROJO
         )
 
         pantalla.blit(
