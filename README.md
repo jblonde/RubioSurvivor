@@ -1,21 +1,38 @@
 # 🎮 Rubio Survivor
 
-A 2D survival game developed in Python using Pygame.
+A 2D survival game developed with Python and Pygame.
 
-Control your character, avoid enemy attacks and survive as long as possible while new features are added throughout development.
+Inspired by games such as Vampire Survivors, Brotato and Crimsonland, the objective is simple: survive as long as possible against an endless wave of enemies.
 
 ---
 
-## 📸 Current Gameplay
+## 📸 Current Features
 
-Current version includes:
+### ✅ Gameplay
 
-- ✅ WASD movement
-- ✅ Enemy pursuit AI
-- ✅ Collision detection
-- ✅ Health system
-- ✅ Game Over screen
-- ✅ 60 FPS game loop
+- WASD player movement
+- Automatic enemy pursuit AI
+- Infinite enemy spawning
+- Automatic shooting system
+- Nearest-target selection
+- Enemy elimination mechanics
+- Health system
+- Game Over screen
+- Real-time enemy counter
+- Kill counter
+- 60 FPS game loop
+
+---
+
+## 🎮 Controls
+
+| Key | Action |
+|-------|----------|
+| W | Move Up |
+| A | Move Left |
+| S | Move Down |
+| D | Move Right |
+| X | Survive 😄 |
 
 ---
 
@@ -25,18 +42,6 @@ Current version includes:
 - Pygame 2.6.1
 - Git
 - GitHub
-
----
-
-## 🎯 Controls
-
-| Key | Action |
-|------|----------|
-| W | Move Up |
-| A | Move Left |
-| S | Move Down |
-| D | Move Right |
-| ESC | Close the game |
 
 ---
 
@@ -80,10 +85,10 @@ python main.py
 
 ---
 
-## 📈 Development Roadmap
+## 📈 Development Progress
 
 ### Version 0.1
-- [x] Game window
+- [x] Window creation
 - [x] Player movement
 
 ### Version 0.2
@@ -94,44 +99,85 @@ python main.py
 - [x] Collision detection
 - [x] Game Over screen
 
-### Planned Features
+### Version 0.4
+- [x] Infinite enemy spawning
+- [x] Multiple enemy support
+- [x] Enemy counter
 
-- [ ] Multiple enemies
-- [ ] Enemy spawning system
-- [ ] Combat system
-- [ ] Experience points
-- [ ] Level progression
+### Version 0.5
+- [x] Automatic shooting
+- [x] Enemy elimination
+- [x] Kill counter
+- [x] Target prioritization
+
+---
+
+## 📊 Current Statistics
+
+Current gameplay includes:
+
+- Infinite enemies
+- Fully automatic combat
+- Dynamic difficulty growth
+- Survival-based gameplay
+- Real-time HUD
+
+---
+
+## 🎯 Upcoming Features
+
+### Version 0.6
+- [ ] Experience points (XP)
+- [ ] Level system
+- [ ] Player progression
+
+### Version 0.7
 - [ ] Upgrade selection
+- [ ] Damage upgrades
+- [ ] Fire rate upgrades
+- [ ] Movement speed upgrades
+
+### Version 0.8
+- [ ] Multiple weapons
+- [ ] Enemy types
+- [ ] Boss enemies
+
+### Version 1.0
+- [ ] Save system
+- [ ] High scores
 - [ ] Sound effects
 - [ ] Background music
-- [ ] High score saving
 - [ ] Executable release (.exe)
 
 ---
 
-## 🧠 Project Goal
+## 🧠 Learning Objectives
 
-The objective of Rubio Survivor is not only to create a complete game but also to explore:
+This project is being developed to learn and practice:
 
 - Object-Oriented Programming (OOP)
+- Game development fundamentals
 - Game loops
 - Collision systems
-- Artificial Intelligence basics
+- Enemy AI
+- Projectile systems
 - Event handling
-- Data persistence
-- Software version control with Git and GitHub
+- Git workflows
+- GitHub project management
 
 ---
 
 ## 📅 Current Version
 
-**v0.3**
+### v0.5
 
-Last major update:
-- Added player health.
-- Added collision damage.
-- Added Game Over state.
-- Improved game structure for future development.
+Latest update:
+
+- Added automatic projectile system.
+- Added enemy elimination.
+- Added kill counter.
+- Added nearest-target selection.
+- Increased gameplay complexity.
 
 ---
 
@@ -140,16 +186,20 @@ Last major update:
 **Joaquim Rubio Fernandez**
 
 GitHub:
+
 https://github.com/jblonde
 
 ---
 
-## ⭐ Future Vision
+## ⭐ Long-Term Vision
 
-The long-term goal is to evolve Rubio Survivor into a complete survival game inspired by titles such as:
+Rubio Survivor aims to evolve into a complete survival game featuring:
 
-- Vampire Survivors
-- Brotato
-- Crimsonland
+- Progression systems
+- Character upgrades
+- Multiple weapons
+- Boss fights
+- Persistent records
+- Executable releases
 
-with progression systems, upgrades, enemies, and score persistence.
+The project is developed incrementally, with each version introducing new gameplay systems and programming concepts.
