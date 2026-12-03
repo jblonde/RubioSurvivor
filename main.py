@@ -14,6 +14,19 @@ ALTO = 600
 pantalla = pygame.display.set_mode((ANCHO, ALTO))
 pygame.display.set_caption("Rubio Survivor")
 
+#=========
+# Carga del personaje principal
+#=========
+
+player_img = pygame.image.load("assets/player.png")
+player_img = pygame.transform.scale(player_img, (90, 90))
+
+enemy_img = pygame.image.load("assets/enemy.png")
+enemy_img = pygame.transform.scale(enemy_img, (80, 80))
+
+arrow_img = pygame.image.load("assets/arrow.png")
+arrow_img = pygame.transform.scale(arrow_img, (104, 84))
+
 clock = pygame.time.Clock()
 
 # ==========================
@@ -125,7 +138,7 @@ while ejecutando:
 
         tiempo_spawn += 1
 
-        if tiempo_spawn >=60:
+        if tiempo_spawn >=20:
 
             tiempo_spawn = 0
 
@@ -144,7 +157,7 @@ while ejecutando:
 
         tiempo_disparo += 1
 
-        if tiempo_disparo >= 60 and len(enemigos) > 0:
+        if tiempo_disparo >= 20 and len(enemigos) > 0:
 
             tiempo_disparo = 0
 
@@ -164,12 +177,17 @@ while ejecutando:
 
                 velocidad_bala = 8
 
+                angulo = math.degrees(
+                    math.atan2(-dy, dx)
+                    )
+
                 balas.append({
-                    "x": jugador_x + 25,
-                    "y": jugador_y + 25,
-                    "vx": (dx / distancia) * velocidad_bala,
-                    "vy": (dy / distancia) * velocidad_bala
-                })
+                "x": jugador_x + 48,
+                "y": jugador_y + 48,
+                "vx": (dx / distancia) * velocidad_bala,
+                "vy": (dy / distancia) * velocidad_bala,
+                "angulo": angulo
+                            })
 
     # ----------------------
     # IA ENEMIGOS
@@ -240,11 +258,11 @@ while ejecutando:
     for bala in balas:
 
         bala_rect = pygame.Rect(
-            bala["x"],
-            bala["y"],
-            10,
-            10
-        )
+    bala["x"] - 15,
+    bala["y"] - 15,
+    30,
+    30
+)
 
         for enemigo in enemigos:
 
@@ -281,38 +299,39 @@ while ejecutando:
     pantalla.fill(NEGRO)
 
     # Jugador
-    pygame.draw.rect(
-        pantalla,
-        AZUL,
-        (jugador_x, jugador_y, 50, 50)
-    )
+    
+    pantalla.blit(
+        player_img,
+        (jugador_x, jugador_y)
+)
 
     # Enemigos
-    for enemigo in enemigos:
-
-        pygame.draw.rect(
-            pantalla,
-            ROJO,
-            (
-                enemigo["x"],
-                enemigo["y"],
-                50,
-                50
-            )
-        )
-
+    pantalla.blit(
+    enemy_img,
+    (
+        enemigo["x"],
+        enemigo["y"]
+    )
+)
     # Balas
     for bala in balas:
 
-        pygame.draw.circle(
-            pantalla,
-            BLANCO,
-            (
+        flecha_rotada = pygame.transform.rotate(
+        arrow_img,
+        bala["angulo"]
+    )
+
+        rect = flecha_rotada.get_rect(
+            center=(
                 int(bala["x"]),
                 int(bala["y"])
-            ),
-            5
-        )
+                    )
+                )
+
+        pantalla.blit(
+            flecha_rotada,
+            rect
+                )
 
     # HUD
     texto_vida = fuente.render(
