@@ -27,6 +27,9 @@ enemy_img = pygame.transform.scale(enemy_img, (80, 80))
 arrow_img = pygame.image.load("assets/arrow.png")
 arrow_img = pygame.transform.scale(arrow_img, (104, 84))
 
+boss_img = pygame.image.load("assets/boss.png")
+boss_img = pygame.transform.scale(boss_img, (180, 180))
+
 clock = pygame.time.Clock()
 
 # ==========================
@@ -55,6 +58,7 @@ vida = 100
 # ==========================
 
 kills = 0
+boss = None
 
 # ==========================
 # ENEMIGOS
@@ -222,6 +226,26 @@ while ejecutando:
             enemigo["y"] += (
                 dy / distancia
             ) * velocidad_enemigo
+            # IA BOSS
+
+            if boss is not None and not game_over:
+
+                dx_boss = jugador_x - boss["x"]
+                dy_boss = jugador_y - boss["y"]
+
+                distancia_boss = math.sqrt(
+                    dx_boss ** 2 + dy_boss ** 2
+                )
+
+                if distancia_boss > 0:
+
+                    boss["x"] += (
+                        dx_boss / distancia_boss
+                    ) * 1.2
+
+                    boss["y"] += (
+                        dy_boss / distancia_boss
+                    ) * 1.2
 
     # ----------------------
     # MOVIMIENTO BALAS
@@ -303,7 +327,58 @@ while ejecutando:
         if enemigo in enemigos:
 
             enemigos.remove(enemigo)
-            kills += 1
+
+        kills += 1
+
+        if kills == 50 and boss is None:
+
+            boss = {
+                "x": ANCHO // 2,
+                "y": 50,
+                "vida": 50
+            }
+
+            print("👑 BOSS INVOCADO")
+
+
+        # Colisión bala-boss
+
+        if boss is not None:
+
+            boss_rect = pygame.Rect(
+                boss["x"],
+                boss["y"],
+                180,
+                180
+            )
+
+            for bala in balas[:]:
+
+                bala_rect = pygame.Rect(
+                    bala["x"] - 15,
+                    bala["y"] - 15,
+                    30,
+                    30
+                )
+
+                if bala_rect.colliderect(boss_rect):
+
+                    if bala in balas:
+                        balas.remove(bala)
+
+                    boss["vida"] -= 1
+
+                    if boss["vida"] <= 0:
+
+                        print("👑 BOSS DERROTADO")
+
+                        kills += 10
+
+                        boss = None
+
+                    print(
+                        f"Boss HP: {boss['vida']}"
+                    )
 
     # ----------------------
     # DIBUJADO
@@ -318,6 +393,16 @@ while ejecutando:
         (jugador_x, jugador_y)
 )
 
+    if boss is not None:
+
+        pantalla.blit(
+            boss_img,
+            (
+                int(boss["x"]),
+                int(boss["y"])
+            )
+        )
+
     # Enemigos
     pantalla.blit(
     enemy_img,
@@ -326,6 +411,7 @@ while ejecutando:
         enemigo["y"]
     )
 )
+    
     # Balas
     for bala in balas:
 
