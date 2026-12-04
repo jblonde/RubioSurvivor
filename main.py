@@ -178,11 +178,23 @@ while ejecutando:
 
             tiempo_disparo = 0
 
-            enemigo_cercano = min(
+            if boss is not None:
+
+                dx = boss["x"] - jugador_x
+                dy = boss["y"] - jugador_y
+
+            else:
+
+                enemigo_cercano = min(
+
                 enemigos,
+
                 key=lambda e:
+
                 (e["x"] - jugador_x) ** 2 +
+
                 (e["y"] - jugador_y) ** 2
+
             )
 
             dx = enemigo_cercano["x"] - jugador_x
@@ -330,7 +342,7 @@ while ejecutando:
 
         kills += 1
 
-        if kills == 50 and boss is None:
+        if kills == 25 and boss is None:
 
             boss = {
                 "x": ANCHO // 2,
@@ -343,42 +355,44 @@ while ejecutando:
 
         # Colisión bala-boss
 
-        if boss is not None:
-
-            boss_rect = pygame.Rect(
-                boss["x"],
-                boss["y"],
-                180,
-                180
-            )
+            if boss is not None:
+                    
+                        boss_rect = pygame.Rect(
+                            boss["x"],
+                            boss["y"],
+                            180,
+                            180
+                        )
 
             for bala in balas[:]:
+                            if boss is None:
+                                break
 
-                bala_rect = pygame.Rect(
-                    bala["x"] - 15,
-                    bala["y"] - 15,
-                    30,
-                    30
-                )
+            bala_rect = pygame.Rect(
+                                bala["x"] - 15,
+                                bala["y"] - 15,
+                                30,
+                                30
+                            )
 
-                if bala_rect.colliderect(boss_rect):
+            if bala_rect.colliderect(boss_rect):
+                    
+                                if bala in balas:
+                                    balas.remove(bala)
 
-                    if bala in balas:
-                        balas.remove(bala)
+                                boss["vida"] -= 1
 
-                    boss["vida"] -= 1
+                                print(f"Boss HP: {boss['vida']}")
 
-                    if boss["vida"] <= 0:
+            if boss["vida"] <= 0:
 
-                        print("👑 BOSS DERROTADO")
+                                print("👑 BOSS DERROTADO")
 
-                        kills += 10
+                                kills += 10
 
-                        boss = None
+                                boss = None
 
-                    print(
-                        f"Boss HP: {boss['vida']}"
-                    )
+                                break
 
     # ----------------------
     # DIBUJADO
@@ -448,6 +462,26 @@ while ejecutando:
     )
 
     pantalla.blit(texto_enemigos, (20, 60))
+
+    if boss is not None:
+
+        pygame.draw.rect(
+        pantalla,
+        (60, 60, 60),
+        (250, 20, 500, 25)
+    )
+
+        pygame.draw.rect(
+        pantalla,
+        (255, 0, 0),
+        (
+            250,
+            20,
+            int((boss["vida"] / 50) * 500),
+            25
+        )
+    )
+
 
     texto_kills = fuente.render(
         f"KILLS: {kills}",
