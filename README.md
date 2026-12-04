@@ -171,6 +171,19 @@ This project is being developed to learn and practice:
 
 ### v0.5
 
+## Current Features
+
+- Fantasy archer player
+- Goblin enemies
+- Magic arrow projectile system
+- Automatic targeting
+- Kill counter
+- Experience system
+- Level progression
+- Progressive upgrades
+- Dynamic enemy spawning
+- Game Over screen
+
 Latest update:
 
 - Added automatic projectile system.
