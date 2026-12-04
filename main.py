@@ -138,16 +138,29 @@ while ejecutando:
 
         tiempo_spawn += 1
 
-        if tiempo_spawn >=20:
+        if tiempo_spawn >=25:
 
             tiempo_spawn = 0
 
-            enemigos.append(
-                {
-                    "x": random.randint(0, ANCHO - 50),
-                    "y": random.randint(0, ALTO - 50)
-                }
-            )
+            while True:
+
+                x = random.randint(50, ANCHO - 50)
+                y = random.randint(50, ALTO - 50)
+
+                distancia = math.sqrt(
+                        (x - jugador_x) ** 2 +
+                        (y - jugador_y) ** 2
+                    )
+
+                if distancia > 300:
+                    break
+
+                enemigos.append(
+                        {
+                            "x": x,
+                            "y": y
+                        }
+                    )
 
     # ----------------------
     # DISPARO AUTOMÁTICO
