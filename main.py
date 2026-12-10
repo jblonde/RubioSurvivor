@@ -398,7 +398,33 @@ while ejecutando:
     # DIBUJADO
     # ----------------------
 
-    pantalla.fill(NEGRO)
+    pantalla.fill((35, 35, 45))
+    for x in range(0, ANCHO, 64):
+        pygame.draw.line(
+        pantalla,
+        (55, 55, 65),
+        (x, 0),
+        (x, ALTO)
+    )
+
+    for y in range(0, ALTO, 64):
+        pygame.draw.line(
+            pantalla,
+            (55, 55, 65),
+            (0, y),
+            (ANCHO, y)
+        )
+        for _ in range(30):
+
+            x = random.randint(0, ANCHO)
+            y = random.randint(0, ALTO)
+
+        pygame.draw.circle(
+            pantalla,
+            (70, 60, 60),
+            (x, y),
+            random.randint(2, 8)
+        )
 
     # Jugador
     
